@@ -7,9 +7,9 @@ End-to-end retail analytics project analyzing **3,900 customer transactions** to
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-10_Business_Queries-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-ETL_Load-D71F00?style=flat-square)
 ![Power BI](https://img.shields.io/badge/Power_BI-Interactive_Dashboard-F2C811?style=flat-square&logo=powerbi&logoColor=black)
-![Interactive Web App](https://img.shields.io/badge/Web_App-HTML_%7C_SVG_%7C_JS-0F172A?style=flat-square)
+![Interactive Web App](https://img.shields.io/badge/Live_Demo-GitHub_Pages-0F172A?style=flat-square&logo=githubpages&logoColor=white)
 
-**[Interactive Dashboard (`index.html`)](./index.html)** · **[15-Page Case Study (PDF)](./Customer_Shopping_Behavior_Case_Study.pdf)** · **[SQL Queries](./customer_behavior_sql_queries.sql)** · **[Power BI (`.pbix`)](./customer_behavior_dashboard.pbix)**
+**[Live Interactive Dashboard](https://tanush-space.github.io/customer-shopping-behavior/)** · **[15-Page Case Study (PDF)](./Customer_Shopping_Behavior_Case_Study.pdf)** · **[SQL Queries](./customer_behavior_sql_queries.sql)** · **[Power BI (`.pbix`)](./customer_behavior_dashboard.pbix)**
 
 ---
 
@@ -35,8 +35,8 @@ End-to-end retail analytics project analyzing **3,900 customer transactions** to
 
 ## Interactive Dashboards
 
-### 1. Live Web App — [`index.html`](./index.html) *(Zero-Dependency, Runs Offline)*
-Self-contained interactive dashboard embedding all **3,900 transactions**, designed for recruiters to explore directly in a browser without installing Power BI Desktop (also ready for **GitHub Pages**):
+### 1. Live Web App — [Customer Shopping Behavior — Interactive Analytics](https://tanush-space.github.io/customer-shopping-behavior/) *(Source: [`index.html`](./index.html))*
+Self-contained interactive dashboard embedding all **3,900 transactions**, live on GitHub Pages so recruiters can explore directly in a browser without installing Power BI Desktop:
 - **Cross-filtering & Story Presets:** Instant 1-click views (`All Data`, `Power BI Slice (73)`, `High-Spend Discounters (839)`, `Female Opportunity Gap (1,248)`, `Repeat Unsubscribed (2,518)`), clickable bars & Season × Category heatmap.
 - **SQL & Insights Explorer:** All 10 verbatim PostgreSQL queries with **Copy SQL** and live filtered vs. full-dataset result toggles.
 - **Statistical Testing & Margin Simulator:** 7 exact Welch's *t*-test / Chi-square hypothesis tests, interactive Discount & Subscription Margin Simulator (with explicit COGS/discount-depth assumptions), and K-Means++ behavioral clustering (`K = 4`, Silhouette `0.253`).
@@ -143,8 +143,8 @@ customer_shopping_behavior/
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/tanush-space/customer_shopping_behavior.git
-cd customer_shopping_behavior
+git clone https://github.com/tanush-space/customer-shopping-behavior.git
+cd customer-shopping-behavior
 
 # 2. Set up Python environment
 python -m venv .venv
@@ -172,4 +172,4 @@ pip install pandas numpy sqlalchemy psycopg2-binary jupyter
 
 ---
 
-**Full Report:** [`Customer_Shopping_Behavior_Case_Study.pdf`](./Customer_Shopping_Behavior_Case_Study.pdf) · **Interactive App:** [`index.html`](./index.html) · **Author:** [`tanush-space`](https://github.com/tanush-space)
+**Live Dashboard:** [tanush-space.github.io/customer-shopping-behavior](https://tanush-space.github.io/customer-shopping-behavior/) · **Full Report:** [`Customer_Shopping_Behavior_Case_Study.pdf`](./Customer_Shopping_Behavior_Case_Study.pdf) · **Author:** [`tanush-space`](https://github.com/tanush-space)
