@@ -7,6 +7,9 @@ End-to-end retail analytics project analyzing **3,900 customer transactions** to
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-10_Business_Queries-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-ETL_Load-D71F00?style=flat-square)
 ![Power BI](https://img.shields.io/badge/Power_BI-Interactive_Dashboard-F2C811?style=flat-square&logo=powerbi&logoColor=black)
+![Interactive Web App](https://img.shields.io/badge/Web_App-HTML_%7C_SVG_%7C_JS-0F172A?style=flat-square)
+
+**[Interactive Dashboard (`index.html`)](./index.html)** · **[15-Page Case Study (PDF)](./Customer_Shopping_Behavior_Case_Study.pdf)** · **[SQL Queries](./customer_behavior_sql_queries.sql)** · **[Power BI (`.pbix`)](./customer_behavior_dashboard.pbix)**
 
 ---
 
@@ -30,7 +33,16 @@ End-to-end retail analytics project analyzing **3,900 customer transactions** to
 
 ---
 
-## Interactive Power BI Dashboard
+## Interactive Dashboards
+
+### 1. Live Web App — [`index.html`](./index.html) *(Zero-Dependency, Runs Offline)*
+Self-contained interactive dashboard embedding all **3,900 transactions**, designed for recruiters to explore directly in a browser without installing Power BI Desktop (also ready for **GitHub Pages**):
+- **Cross-filtering & Story Presets:** Instant 1-click views (`All Data`, `Power BI Slice (73)`, `High-Spend Discounters (839)`, `Female Opportunity Gap (1,248)`, `Repeat Unsubscribed (2,518)`), clickable bars & Season × Category heatmap.
+- **SQL & Insights Explorer:** All 10 verbatim PostgreSQL queries with **Copy SQL** and live filtered vs. full-dataset result toggles.
+- **Statistical Testing & Margin Simulator:** 7 exact Welch's *t*-test / Chi-square hypothesis tests, interactive Discount & Subscription Margin Simulator (with explicit COGS/discount-depth assumptions), and K-Means++ behavioral clustering (`K = 4`, Silhouette `0.253`).
+- **Transaction Explorer:** Searchable, sortable table with **Export Filtered CSV** and embedded Power BI comparison view.
+
+### 2. Power BI Desktop — [`customer_behavior_dashboard.pbix`](./customer_behavior_dashboard.pbix)
 
 ![Customer Behavior Dashboard — Power BI](./assets/dashboard.png)
 
@@ -45,6 +57,8 @@ End-to-end retail analytics project analyzing **3,900 customer transactions** to
 - **Margin-leakage signal:** **839 customers** (50.0% of all discount users) used a discount yet still spent above the store average (avg **`$79.79`**, `$66,942` combined). Blanket discounting compresses margins on high-intent buyers.
 - **Mature loyalty base, thin top-of-funnel:** **79.9%** (`3,116`) are Loyal (`>10` past orders), **18.0%** (`701`) Returning (`2–10`, highest AOV at **`$60.93`**), and only **2.1%** (`83`) New (`1` order). Repeat buyers (`>5` orders) subscribe at **27.6%** vs. **22.4%** for newer buyers.
 - **Category & seasonal concentration:** **Clothing (`$104,264`) + Accessories (`$74,200`) = 76.6%** of revenue. **Fall** peaks in revenue (`$60,018`) and AOV (`$61.56`); **Footwear** leads rating (`3.79`) and AOV (`$60.26`).
+- **Statistical validation (α = 0.05):** Of 7 hypothesis tests, only **2 are statistically significant** — repeat-buyer subscription lift (`27.6%` vs. `22.4%`, `p = 0.0240`) and Gender × Subscription dependence (`p < 0.0001`, Cramér's `V = 0.417`). Basket-size gaps like Express vs. Standard (`+$2.02`, `p = 0.1311`) and Subscribers vs. Non-Subscribers (`−$0.38`, `p = 0.6603`) are **not significant** and should be A/B tested before major spend.
+- **Behavioral segmentation (K-Means++, `K = 4`):** Surfaces 4 operational personas — *Steady Everyday Buyers* (`1,214`, `$73.3K`), *High-Spend Engaged* (`1,043`, `$62.78` AOV, `4.38★`), *At-Risk / Lower-Rated* (`1,071`, `3.06★`, `$55.90` AOV), and *Annual Occasional* (`572`, `365d` cadence).
 
 ---
 
@@ -70,8 +84,9 @@ customer_shopping_behavior.csv (3,900 × 18)
   • Built interactive KPI cards, 4 slicers, and 5 cross-filtered visuals
         │
         ▼
-  Executive Case Study (Customer_Shopping_Behavior_Case_Study.pdf)
-  • 15-page report with methodology, SQL outputs, visualizations & 90-day roadmap
+  Executive Case Study & Interactive Web App
+  • Customer_Shopping_Behavior_Case_Study.pdf — 15-page report & 90-day roadmap
+  • index.html — offline cross-filtered dashboard, hypothesis tests, K-Means & margin simulator
 ```
 
 ---
@@ -116,6 +131,7 @@ customer_shopping_behavior/
 ├── customer_behavior_dashboard.pbix          # Interactive Power BI report
 ├── customer_behavior_sql_queries.sql         # All 10 PostgreSQL business queries
 ├── customer_shopping_behavior.csv            # Raw dataset (3,900 rows × 18 cols)
+├── index.html                                # Standalone interactive web dashboard
 ├── main.ipynb                                # Python EDA, cleaning & Postgres ETL
 ├── README.md                                 # Project documentation
 └── .gitignore
@@ -141,9 +157,10 @@ pip install pandas numpy sqlalchemy psycopg2-binary jupyter
 # 4. Run ETL notebook
 # Update DB credentials (recommended: load from environment variables) in main.ipynb and run all cells
 
-# 5. Run SQL analysis & explore dashboard
+# 5. Run SQL analysis & explore dashboards
 # Execute customer_behavior_sql_queries.sql in pgAdmin
 # Open customer_behavior_dashboard.pbix in Power BI Desktop
+# Or double-click index.html in any browser (no server or install required)
 ```
 
 ---
@@ -155,4 +172,4 @@ pip install pandas numpy sqlalchemy psycopg2-binary jupyter
 
 ---
 
-**Full Report:** Read the complete step-by-step analysis in [`Customer_Shopping_Behavior_Case_Study.pdf`](./Customer_Shopping_Behavior_Case_Study.pdf) · **Author:** [`tanush-space`](https://github.com/tanush-space)
+**Full Report:** [`Customer_Shopping_Behavior_Case_Study.pdf`](./Customer_Shopping_Behavior_Case_Study.pdf) · **Interactive App:** [`index.html`](./index.html) · **Author:** [`tanush-space`](https://github.com/tanush-space)
